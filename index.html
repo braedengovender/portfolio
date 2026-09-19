@@ -2,6 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Braeden Govender - Portfolio</title>
     <meta
@@ -58,6 +66,57 @@
         --mono: "Geist Mono", monospace;
         --serif: "Instrument Serif", serif;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --nav-bg: rgba(14, 14, 14, 0.88);
+        --grain-opacity: 0.6;
+        --accent-contrast: #0e0e0e;
+        --chip-bg: rgba(14, 14, 14, 0.85);
+      }
+
+        :root[data-theme="light"] {
+        --bg: #f3ede1;
+        --surface: #fffdf9;
+        --surface2: #eae2d0;
+        --border: rgba(30, 22, 8, 0.11);
+        --border-h: rgba(30, 22, 8, 0.24);
+        --text: #131109;
+        --text-muted: #5c5548;
+        --text-dim: #9c9280;
+        --accent: #0d0b07;
+        --accent-contrast: #fffdf9;
+        --green: #1a7a4a;
+        --green-glow: rgba(26, 122, 74, 0.14);
+        --nav-bg: rgba(243, 237, 225, 0.85);
+        --grain-opacity: 0.02;
+        --chip-bg: rgba(255, 253, 249, 0.92);
+        --card-shadow: 0 1px 2px rgba(30, 22, 8, 0.05), 0 6px 18px rgba(30, 22, 8, 0.06);
+      }
+      :root[data-theme="light"] .cert-card,
+      :root[data-theme="light"] .design-item,
+      :root[data-theme="light"] .skills-grid,
+      :root[data-theme="light"] .cert-lightbox-panel,
+      :root[data-theme="light"] .design-lightbox-panel,
+      :root[data-theme="light"] .project-lightbox-panel,
+      :root[data-theme="light"] .mobile-nav-panel {
+        box-shadow: var(--card-shadow);
+      }
+      :root[data-theme="light"] .hero-glow {
+        background: radial-gradient(
+          circle,
+          rgba(31, 122, 77, 0.12) 0%,
+          rgba(31, 122, 77, 0.04) 45%,
+          transparent 70%
+        );
+      }
+      :root[data-theme="light"] .hero-spotlight {
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(31, 122, 77, 0.24),
+          transparent 70%
+        );
+      }
+      :root[data-theme="light"] .skill-icon[src*="github.png"],
+      :root[data-theme="light"] .skill-icon[src*="jgrasp.png"] {
+        filter: invert(1);
       }
 
       /* ─── BASE ────────────────────────────────────────────── */
@@ -115,7 +174,7 @@
         background-size: 256px;
         pointer-events: none;
         z-index: 1;
-        opacity: 0.6;
+        opacity: var(--grain-opacity);
       }
 
       /* ─── NAV ─────────────────────────────────────────────── */
@@ -127,19 +186,20 @@
         z-index: 100;
         height: 52px;
         border-bottom: 1px solid var(--border);
-        background: rgba(14, 14, 14, 0.88);
+        background: var(--nav-bg);
         backdrop-filter: blur(12px);
         display: flex;
         align-items: center;
         padding: 0 2.5rem;
       }
-      .nav-inner {
+            .nav-inner {
         max-width: 1000px;
         margin: 0 auto;
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
       }
       .nav-logo {
         font-size: 13px;
@@ -150,6 +210,8 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-shrink: 0;
+        white-space: nowrap;
       }
 
       .nav-links {
@@ -167,7 +229,34 @@
         border-radius: 4px;
       }
       .nav-links a:hover {
+        color: var(--green);
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 13px;
+        margin-left: 10px;
+        flex-shrink: 0;
+        transition: border-color 0.15s, color 0.15s;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--border-h);
         color: var(--text);
+      }
+      .theme-icon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
       }
 
       .nav-toggle {
@@ -279,7 +368,7 @@
         content: "";
         width: 24px;
         height: 1px;
-        background: var(--text-muted);
+        background: var(--green);
       }
 
       /* ─── HOME ────────────────────────────────────────────── */
@@ -330,9 +419,10 @@
         transition: opacity 0.4s ease;
         background: radial-gradient(
           420px circle at var(--mx, 50%) var(--my, 50%),
-          rgba(74, 222, 128, 0.08),
-          transparent 70%
+          rgba(74, 222, 128, 0.18),
+          transparent 75%
         );
+        mix-blend-mode: screen;
       }
       #home:hover .hero-spotlight {
         opacity: 1;
@@ -412,7 +502,7 @@
       }
       .btn-primary {
         background: var(--accent);
-        color: #0e0e0e;
+        color: var(--accent-contrast);
         border: none;
         border-radius: 5px;
         font-family: var(--mono);
@@ -445,8 +535,8 @@
           color 0.15s;
       }
       .btn-ghost:hover {
-        border-color: var(--border-h);
-        color: var(--text);
+        border-color: rgba(74, 222, 128, 0.4);
+        color: var(--green);
       }
       a.btn-ghost {
         display: inline-flex;
@@ -1008,7 +1098,7 @@
         height: 40px;
         border-radius: 50%;
         border: 1px solid var(--border-h);
-        background: rgba(14, 14, 14, 0.85);
+        background: var(--chip-bg);
         color: var(--text);
         font-size: 17px;
         cursor: pointer;
@@ -1263,9 +1353,9 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        border: 1px solid var(--border-h);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         background: rgba(14, 14, 14, 0.7);
-        color: var(--text);
+        color: #f0ede8;
         font-size: 18px;
         line-height: 1;
         cursor: pointer;
@@ -1327,7 +1417,7 @@
         cursor: pointer;
         opacity: 0;
         transform: translateY(16px);
-        transition: border-color 0.2s;
+        transition: border-color 0.2s, box-shadow 0.2s; /* was just border-color */
         break-inside: avoid;
         margin-bottom: 14px;
       }
@@ -1336,6 +1426,10 @@
       }
       .design-item:hover {
         border-color: rgba(74, 222, 128, 0.35);
+        box-shadow: 0 10px 26px -10px var(--green-glow), 0 0 0 1px rgba(74, 222, 128, 0.12);
+      }
+      .design-item:hover img {
+        transform: translateY(-3px);
       }
       .design-item-badge {
         position: absolute;
@@ -1347,9 +1441,9 @@
         font-family: var(--mono);
         font-size: 10.5px;
         letter-spacing: 0.03em;
-        color: var(--text);
+        color: #f0ede8;
         background: rgba(14, 14, 14, 0.82);
-        border: 1px solid var(--border-h);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         padding: 5px 10px;
         border-radius: 100px;
         opacity: 0;
@@ -1367,6 +1461,7 @@
         height: auto;
         display: block;
         background: var(--surface2);
+        transition: transform 0.2s var(--ease);
       }
       .design-overlay {
         position: absolute;
@@ -1384,12 +1479,12 @@
       .design-title {
         font-family: var(--serif);
         font-size: 14px;
-        color: var(--text);
+        color: #f5f2ec;
         line-height: 1.3;
       }
       .design-meta {
         font-size: 10.5px;
-        color: var(--text-muted);
+        color: #c9c2b4;
         margin-top: 2px;
       }
 
@@ -1458,9 +1553,9 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        border: 1px solid var(--border-h);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         background: rgba(14, 14, 14, 0.75);
-        color: var(--text);
+        color: #f0ede8;
         font-size: 16px;
         cursor: pointer;
         display: flex;
@@ -1469,8 +1564,8 @@
         transition: border-color 0.15s, color 0.15s;
       }
       .design-slide-nav:hover {
-        border-color: rgba(74, 222, 128, 0.4);
-        color: var(--green);
+        border-color: rgba(74, 222, 128, 0.5);
+        color: #4ade80;
       }
       .design-slide-nav.prev { left: 12px; }
       .design-slide-nav.next { right: 12px; }
@@ -1517,6 +1612,10 @@
       }
       .design-lightbox-caption .design-title {
         font-size: 16px;
+        color: var(--text);
+      }
+      .design-lightbox-caption .design-meta {
+        color: var(--text-muted);
       }
       .design-lightbox-close {
         position: absolute;
@@ -1526,9 +1625,9 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        border: 1px solid var(--border-h);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         background: rgba(14, 14, 14, 0.7);
-        color: var(--text);
+        color: #f0ede8;
         font-size: 18px;
         line-height: 1;
         cursor: pointer;
@@ -1626,7 +1725,7 @@
       }
       .work-num {
         font-size: 10px;
-        color: var(--text-dim);
+        color: var(--green);
         letter-spacing: 0.08em;
         margin-bottom: 4px;
       }
@@ -1844,9 +1943,9 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        border: 1px solid var(--border-h);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         background: rgba(14, 14, 14, 0.7);
-        color: var(--text);
+        color: #f0ede8;
         font-size: 18px;
         line-height: 1;
         cursor: pointer;
@@ -2359,6 +2458,10 @@
           <li><a href="#skills">skills</a></li>
           <li><a href="#contact">contact</a></li>
         </ul>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+          <img id="theme-icon-moon" class="theme-icon" src="Icons/moon.png" alt="" />
+          <img id="theme-icon-sun" class="theme-icon" src="Icons/sun.png" alt="" style="display:none;" />
+        </button>
         <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -2980,18 +3083,6 @@
           </button>
         </div>
 
-        <div class="cert-lightbox" id="cert-lightbox">
-          <div class="cert-lightbox-backdrop"></div>
-          <div class="cert-lightbox-panel">
-            <button class="cert-lightbox-close" id="cert-lightbox-close" aria-label="Close">&times;</button>
-            <div class="cert-lightbox-img-wrap">
-              <img id="cert-lightbox-img" src="" alt="" />
-            </div>
-            <div class="cert-lightbox-name" id="cert-lightbox-name"></div>
-            <a class="cert-lightbox-open" id="cert-lightbox-open" href="#" target="_blank" rel="noopener">open full certificate ↗</a>
-          </div>
-        </div>
-
         <div class="edu-panel" id="cert-all">
           <div class="edu-panel-inner cert-all-inner">
 
@@ -3405,7 +3496,19 @@
       </div>
     </section>
 
-    <!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+    <div class="cert-lightbox" id="cert-lightbox">
+      <div class="cert-lightbox-backdrop"></div>
+      <div class="cert-lightbox-panel">
+        <button class="cert-lightbox-close" id="cert-lightbox-close" aria-label="Close">&times;</button>
+        <div class="cert-lightbox-img-wrap">
+          <img id="cert-lightbox-img" src="" alt="" />
+        </div>
+        <div class="cert-lightbox-name" id="cert-lightbox-name"></div>
+        <a class="cert-lightbox-open" id="cert-lightbox-open" href="#" target="_blank" rel="noopener">open full certificate ↗</a>
+      </div>
+    </div>
+
+    <!-- ─── EXPERIENCE ─────────────────────────────────── -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-label">experience</div>
@@ -3689,23 +3792,22 @@
              data-linkedin="">
             <img src="Graphic Design/STAT243 Tutorial 4A + Quiz + Tips & Tricks Presentation/0.png" alt="STAT243 Tutorial 4A + Quiz + Tips & Tricks Presentation" loading="lazy" />
           </a>
-
-        </div>
-
-        <div class="design-lightbox" id="design-lightbox">
-          <div class="design-lightbox-backdrop"></div>
-          <div class="design-lightbox-panel">
-            <button class="design-lightbox-close" id="design-lightbox-close" aria-label="Close">&times;</button>
-            <div class="design-lightbox-media" id="design-lightbox-media"></div>
-            <div class="design-lightbox-caption">
-              <div class="design-title" id="design-lightbox-title"></div>
-              <div class="design-meta" id="design-lightbox-meta"></div>
-              <a class="design-lightbox-link" id="design-lightbox-link" href="#" target="_blank" rel="noopener" style="display:none;">view original post ↗</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
+
+    <div class="design-lightbox" id="design-lightbox">
+      <div class="design-lightbox-backdrop"></div>
+      <div class="design-lightbox-panel">
+        <button class="design-lightbox-close" id="design-lightbox-close" aria-label="Close">&times;</button>
+        <div class="design-lightbox-media" id="design-lightbox-media"></div>
+        <div class="design-lightbox-caption">
+          <div class="design-title" id="design-lightbox-title"></div>
+          <div class="design-meta" id="design-lightbox-meta"></div>
+          <a class="design-lightbox-link" id="design-lightbox-link" href="#" target="_blank" rel="noopener" style="display:none;">view original post ↗</a>
+        </div>
+      </div>
+    </div>
 
     <!-- ─── PROJECTS ───────────────────────────────────────────── -->
     <section id="projects" class="section">
@@ -4048,10 +4150,11 @@
       /* typewriter roles */
       const twRoles = [
         "final year 'A' aggregate student",
-        "3rd year ISTN3SA group leader",
-        "3rd year ISTN3AS lead software developer",
         "graphic designer for finance society ukzn",
-        "2nd year STAT243 tutor",
+        "3rd year ISTN3AS & ISTN3SI lead software developer",
+        "3rd year ISTN3SA group leader",
+        "2nd year COMP204 & ISTN212 demonstrator",
+        "2nd year STAT243 & 1st year STAT140 tutor",
       ];
       const twEl = document.getElementById("typewriter-text");
       let twRoleIdx = 0;
@@ -4569,6 +4672,31 @@
         });
       }
       
+      /* theme toggle */
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIconMoon = document.getElementById("theme-icon-moon");
+      const themeIconSun = document.getElementById("theme-icon-sun");
+      function updateThemeIcon() {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        themeIconMoon.style.display = isLight ? "none" : "block";
+        themeIconSun.style.display = isLight ? "block" : "none";
+        themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      }
+      if (themeToggle) {
+        updateThemeIcon();
+        themeToggle.addEventListener("click", () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          if (isLight) {
+            document.documentElement.removeAttribute("data-theme");
+            localStorage.setItem("theme", "dark");
+          } else {
+            document.documentElement.setAttribute("data-theme", "light");
+            localStorage.setItem("theme", "light");
+          }
+          updateThemeIcon();
+        });
+      }
+
       /* mobile nav drawer */
       const navToggle = document.getElementById("nav-toggle");
       const mobileNav = document.getElementById("mobile-nav");
