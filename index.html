@@ -214,6 +214,10 @@
         white-space: nowrap;
       }
 
+      .nav-right {
+        display: flex;
+        align-items: center;
+      }
       .nav-links {
         display: flex;
         gap: 0;
@@ -2447,24 +2451,26 @@
     <nav class="nav">
       <div class="nav-inner">
         <a href="#home" class="nav-logo"> braeden's portfolio </a>
-        <ul class="nav-links">
-          <li><a href="#about">about</a></li>
-          <li><a href="#education">education</a></li>
-          <li><a href="#certifications">certifications</a></li>
-          <li><a href="#experience">experience</a></li>
-          <li><a href="#leadership">leadership</a></li>
-          <li><a href="#design">design</a></li>
-          <li><a href="#projects">projects</a></li>
-          <li><a href="#skills">skills</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
-          <img id="theme-icon-moon" class="theme-icon" src="Icons/moon.png" alt="" />
-          <img id="theme-icon-sun" class="theme-icon" src="Icons/sun.png" alt="" style="display:none;" />
-        </button>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="#about">about</a></li>
+            <li><a href="#education">education</a></li>
+            <li><a href="#certifications">certifications</a></li>
+            <li><a href="#experience">experience</a></li>
+            <li><a href="#leadership">leadership</a></li>
+            <li><a href="#design">design</a></li>
+            <li><a href="#projects">projects</a></li>
+            <li><a href="#skills">skills</a></li>
+            <li><a href="#contact">contact</a></li>
+          </ul>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+            <img id="theme-icon-moon" class="theme-icon" src="Icons/moon.png" alt="" />
+            <img id="theme-icon-sun" class="theme-icon" src="Icons/sun.png" alt="" style="display:none;" />
+          </button>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -3532,7 +3538,60 @@
             </div>
           </div>
 
-          <!-- STATISTICS TUTOR -->
+          <!-- IT DEMONSTRATOR -->
+          <div class="exp-item exp-current">
+            <div class="exp-top">
+              <div class="exp-left">
+                <div class="exp-dates">AUG 2026 — CURRENT</div>
+                <div class="exp-role">2nd Year IT Demonstrator <em>(Part-Time)</em></div>
+                <div class="exp-org">University of KwaZulu-Natal</div>
+              </div>
+              <span class="work-status live">current</span>
+            </div>
+            <div class="edu-extra">
+              <div class="edu-extra-item">Selected as a demonstrator after achieving 90% in ISTN212: Databases & Programming (2025)</div>
+              <div class="edu-extra-item">Helped students debug C# and SQL Server issues in Visual Studio, including use of Copilot, GitHub and IntelliSense</div>
+              <div class="edu-extra-item">Supported students in building Entity-Relationship Diagrams (ERDs) in draw.io, reinforcing database design techniques taught in lectures</div>
+              <div class="edu-extra-item">Assisted during practical sessions and invigilation</div>
+            </div>
+          </div>
+
+          <!-- COMP DEMONSTRATOR -->
+          <div class="exp-item exp-current">
+            <div class="exp-top">
+              <div class="exp-left">
+                <div class="exp-dates">AUG 2026 — CURRENT</div>
+                <div class="exp-role">2nd Year Comp Demonstrator <em>(Part-Time)</em></div>
+                <div class="exp-org">University of KwaZulu-Natal</div>
+              </div>
+              <span class="work-status live">current</span>
+            </div>
+            <div class="edu-extra">
+              <div class="edu-extra-item">Selected as a demonstrator after achieving 88% in COMP204: Computer Organisation & Architecture (2025)</div>
+              <div class="edu-extra-item">Helped students troubleshoot assembly language programs in TASM and understand core concepts during lab sessions</div>
+              <div class="edu-extra-item">Invigilated practical sessions and marked weekly mock tests to assess student understanding</div>
+            </div>
+          </div>
+
+          <!-- 1ST YEAR STATISTICS TUTOR -->
+          <div class="exp-item exp-current">
+            <div class="exp-top">
+              <div class="exp-left">
+                <div class="exp-dates">JULY 2026 — CURRENT</div>
+                <div class="exp-role">1st Year Statistics Tutor <em>(Part-Time)</em></div>
+                <div class="exp-org">University of KwaZulu-Natal</div>
+              </div>
+              <span class="work-status live">current</span>
+            </div>
+            <div class="edu-extra">
+              <div class="edu-extra-item">Selected as a tutor after achieving 82% in STAT140: Statistical Methods (2024)</div>
+              <div class="edu-extra-item">Managed a tutorial group of 50 students, marking their tutorial work weekly — students in the group have gone on to achieve 100% in formal tests</div>
+              <div class="edu-extra-item">Provided one-on-one support on course content and helped students register for and run SAS</div>
+              <div class="edu-extra-item">Set up and managed a WhatsApp group for the tutorial class, sharing weekly academic guidance and original study resources</div>
+            </div>
+          </div>
+
+          <!-- 2ND YEAR STATISTICS TUTOR -->
           <div class="exp-item">
             <div class="exp-top">
               <div class="exp-left">
@@ -4002,7 +4061,7 @@
                 <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VS Code" title="Visual Studio Code" />
               </div>
               <div class="work-actions">
-                <a class="work-action" href="https://braedengovender.github.io/orbitpop" target="_blank" rel="noopener">live site ↗</a>
+                <a class="work-action" href="https://braedengovender.github.io/orbitpop/" target="_blank" rel="noopener">live site ↗</a>
                 <a class="work-action" href="https://github.com/braedengovender/orbitpop" target="_blank" rel="noopener">github ↗</a>
                 <span class="work-note">full commit history</span>
               </div>
@@ -4034,9 +4093,9 @@
               <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" />c#</div>
               <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" />c++</div>
               <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" />sql</div>
-              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" />python <span class="skill-note">(intro)</span></div>
-              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" />javascript <span class="skill-note">(intro)</span></div>
-              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" />html <span class="skill-note">(intro)</span></div>
+              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" />python</div>
+              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" />javascript</div>
+              <div class="skill-item"><img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" />html</div>
             </div>
           </div>
           <div class="skill-col">
